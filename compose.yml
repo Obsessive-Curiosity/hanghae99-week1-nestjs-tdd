@@ -1,0 +1,9 @@
+services:
+  app-dev:
+    build:
+      context: .
+      target: dev
+      dockerfile: Dockerfile
+    container_name: nestjs-app-dev
+    ports:
+      - "3000:3000"
