@@ -2,6 +2,13 @@
 
 이 파일은 Claude Code가 이 저장소에서 작업할 때 참고하는 가이드입니다.
 
+## 🚨 중요: 패키지 매니저
+
+**이 프로젝트는 `pnpm`을 사용합니다. `npm` 대신 항상 `pnpm`을 사용해야 합니다.**
+
+- ✅ **사용**: `pnpm install`, `pnpm test`, `pnpm run start:dev`
+- ❌ **금지**: `npm install`, `npm test`, `npm run start:dev`
+
 ## 프로젝트 개요
 
 NestJS 기반 **TDD(테스트 주도 개발) 학습 프로젝트**입니다. 포인트 관리 시스템을 인메모리 데이터베이스로 구현하여 외부 의존성 없이 빠른 테스트와 개발이 가능합니다.
@@ -61,26 +68,26 @@ TransactionType enum: `CHARGE` (충전), `USE` (사용)
 ### 애플리케이션 실행
 
 ```bash
-npm run start:dev    # 개발 모드 (watch)
-npm run start        # 프로덕션 모드
-npm run build        # 프로젝트 빌드
+pnpm start:dev    # 개발 모드 (watch)
+pnpm start        # 프로덕션 모드
+pnpm build        # 프로젝트 빌드
 ```
 
 ### 테스트
 
 ```bash
-npm test                  # 모든 단위 테스트 실행
-npm run test:watch        # Watch 모드로 테스트
-npm run test:coverage     # 커버리지 리포트
-npm run test:e2e          # E2E 테스트 실행
-npm run test:debug        # 디버그 모드로 테스트
+pnpm test                  # 모든 단위 테스트 실행
+pnpm test:watch            # Watch 모드로 테스트
+pnpm test:coverage         # 커버리지 리포트
+pnpm test:e2e              # E2E 테스트 실행
+pnpm test:debug            # 디버그 모드로 테스트
 ```
 
 ### 코드 품질
 
 ```bash
-npm run lint             # ESLint 자동 수정
-npm run format           # Prettier 포맷팅
+pnpm lint             # ESLint 자동 수정
+pnpm format           # Prettier 포맷팅
 ```
 
 ## TDD 개발 프로세스
@@ -113,7 +120,7 @@ npm run format           # Prettier 포맷팅
    });
    ```
 
-4. **테스트 실행**: `npm test -- <파일명>.spec.ts`로 RED 확인
+4. **테스트 실행**: `pnpm test <파일명>.spec.ts`로 RED 확인
 
 #### 🟢 **GREEN 단계 - 최소한의 구현**
 
@@ -243,10 +250,10 @@ it('/point/:id (GET)', () => {
 ### 테스트 실행 명령어
 
 ```bash
-npm test                           # 모든 테스트 실행
-npm test -- point.service.spec.ts  # 특정 테스트 파일 실행
-npm run test:watch                 # Watch 모드로 TDD
-npm run test:coverage              # 커버리지 리포트
+pnpm test                           # 모든 테스트 실행
+pnpm test point.service.spec.ts     # 특정 테스트 파일 실행
+pnpm test:watch                     # Watch 모드로 TDD
+pnpm test:coverage                  # 커버리지 리포트
 ```
 
 ### 이 프로젝트의 TDD 규칙
